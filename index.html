@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ASTROID — Neon Blaster '95</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="scanlines"></div>
+
+  <div id="game-wrap">
+    <canvas id="game" width="900" height="640"></canvas>
+
+    <!-- TITLE SCREEN -->
+    <div id="title-screen" class="overlay">
+      <h1 class="logo">ASTROID</h1>
+      <p class="subtitle">N E O N &nbsp; B L A S T E R &nbsp; '95</p>
+      <div class="blink press-start">PRESS ENTER / TAP TO START</div>
+      <div class="controls">
+        <p>&#9650; / W &nbsp; THRUST &nbsp;&bull;&nbsp; &#9668;&#9658; / A D &nbsp; ROTATE</p>
+        <p>SPACE &nbsp; FIRE &nbsp;&bull;&nbsp; SHIFT &nbsp; HYPERSPACE &nbsp;&bull;&nbsp; P &nbsp; PAUSE</p>
+        <p>M &nbsp; MUTE</p>
+      </div>
+      <div class="hiscore">HI-SCORE&nbsp; <span id="title-hiscore">000000</span></div>
+    </div>
+
+    <!-- LEVEL BANNER -->
+    <div id="level-banner" class="overlay hidden">
+      <h2 id="level-title">LEVEL 1</h2>
+      <p id="level-name" class="level-name">ASTEROID FIELD</p>
+    </div>
+
+    <!-- GAME OVER -->
+    <div id="gameover-screen" class="overlay hidden">
+      <h2 class="gameover">GAME OVER</h2>
+      <p class="final-score">SCORE &nbsp;<span id="final-score">0</span></p>
+      <p id="final-msg" class="level-name"></p>
+      <div class="blink press-start">PRESS ENTER TO PLAY AGAIN</div>
+    </div>
+
+    <!-- WIN -->
+    <div id="win-screen" class="overlay hidden">
+      <h2 class="win">YOU SAVED THE GALAXY!</h2>
+      <p class="final-score">FINAL SCORE &nbsp;<span id="win-score">0</span></p>
+      <div class="blink press-start">PRESS ENTER FOR NEW GAME+</div>
+    </div>
+
+    <!-- PAUSE -->
+    <div id="pause-screen" class="overlay hidden">
+      <h2 class="paused">PAUSED</h2>
+    </div>
+  </div>
+
+  <!-- TOUCH CONTROLS (mobile) -->
+  <div id="touch-controls" class="hidden">
+    <div class="pad left">
+      <button data-key="ArrowLeft">&#9668;</button>
+      <button data-key="ArrowRight">&#9658;</button>
+    </div>
+    <div class="pad right">
+      <button data-key="ArrowUp" class="thrust">&#9650;</button>
+      <button data-key="Space" class="fire">FIRE</button>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
