@@ -5,6 +5,11 @@ neon, CRT scanlines, chiptune melodies and that unmistakable 16-bit arcade
 *feeling*. Built with plain HTML5 Canvas + Web Audio API. **No build step, no
 dependencies** — just open `index.html`.
 
+Now flying through an **infinite, camera-scrolled cosmos** warped by **gravity
+wells** — dodge planets, get slingshot by pulsars, and don't fall into a black
+hole. Every level has a **mission objective** and an **exit portal**; use the
+**radar minimap** to hunt them down.
+
 ## ▶️ Play
 
 Open `index.html` in any modern browser, or serve the folder:
@@ -28,15 +33,65 @@ python3 -m http.server 8000
 | Mute         | `M`                         |
 | Start / Retry| `ENTER`                     |
 
+> Watch the **radar** (corner minimap) to find your objective and the exit.
+
 On touch devices an on-screen D-pad + FIRE button appears automatically.
+
+## 🗺️ Infinite worlds & topology
+
+Space is now an **endless wrap-around field** much larger than the screen. The
+camera follows your ship and the starfield parallax-scrolls past you — fly in
+any direction forever. Higher levels bend that space with **gravity wells**:
+
+| Topology      | Behaviour                                                      |
+|---------------|---------------------------------------------------------------|
+| 🪐 **Planet** | Pulls you in; a solid surface — crash and you're space dust   |
+| 🕳️ **Black hole** | Fierce pull, bends your bullets, instant death at the core |
+| ✨ **Pulsar** | *Repels* everything — ride the push, or get flung into a rock |
+
+Wells tug on asteroids and bullets too, so the whole field swirls and curves.
+
+## 🎯 Level objectives + exit portal
+
+Each level is a **mission**. Complete it and the **exit portal** lights up —
+fly into it to warp to the next level:
+
+| Objective   | What to do                                            |
+|-------------|-------------------------------------------------------|
+| **CLEAR**   | Destroy every asteroid                                |
+| **COLLECT** | Gather the scattered ion crystals                     |
+| **RESCUE**  | Reach the stranded SOS pods                           |
+| **SURVIVE** | Stay alive through a timed asteroid onslaught         |
+| **DESTROY** | Blow up the enemy reactor (it shoots back!)           |
+| **REACH**   | Navigate a gravity hazard straight to the exit        |
+
+## 📡 Radar minimap
+
+A sweeping **radar** in the corner is centred on your ship. It pings nearby
+asteroids and marks every point of interest — crystals (cyan), pods (green),
+reactor (magenta), gravity wells, and the **exit** (pulsing green). Off-radar
+objectives are clamped to the rim as a direction marker, so you can always
+**find your objective**.
 
 ## 🌌 The 12 Levels
 
-Each level has its own neon palette **and its own looping chiptune track**:
+Each level has its own neon palette, **looping chiptune track**, topology and
+objective:
 
-1. Asteroid Field · 2. Meteor Storm · 3. Ion Belt · 4. Comet Run ·
-5. Nebula Gate · 6. Plasma Sea · 7. Quantum Rift · 8. Black Hole ·
-9. Star Forge · 10. Galactic Core · 11. Supernova · 12. Final Frontier
+| # | Level | Topology | Objective |
+|---|-------|----------|-----------|
+| 1 | Asteroid Field | — | Clear |
+| 2 | Meteor Storm | — | Collect 5 |
+| 3 | Ion Belt | — | Clear |
+| 4 | Twin Moon | Planet | Collect 6 |
+| 5 | Nebula Gate | Planet | Rescue 4 |
+| 6 | Plasma Sea | Pulsar | Survive 35s |
+| 7 | Quantum Rift | Planet + Pulsar | Collect 7 |
+| 8 | Black Hole | Black hole | Reach exit |
+| 9 | Star Forge | Planet + Black hole | Destroy reactor |
+| 10 | Galactic Core | Black hole + Pulsar | Rescue 6 |
+| 11 | Supernova | Double pulsar | Survive 45s |
+| 12 | Final Frontier | Black hole + Planet + Pulsar | Destroy reactor |
 
 Difficulty ramps up: more rocks, faster speeds, and hostile **UFOs** that hunt
 you down. Clear all 12 to save the galaxy — then **New Game+** cranks it higher.
